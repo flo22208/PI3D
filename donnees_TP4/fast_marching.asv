@@ -1,0 +1,24 @@
+function z = fast_marching(calcules,proches,front,M_voisins,M_delta_z,z)
+
+while sum(proches)>0
+
+    ind = find(proches);
+    
+    z_proches = z(ind);
+
+    [~,ind_p_proches] = min(z_proches);
+
+    calcules(ind_p_proches) = 1;
+    proches(ind_p_proches) = 0;
+
+    voisins_p = find(M_voisins(:,ind_p));
+voisins_deja_dans_P = voisins_p(proches(voisins_p));
+
+
+
+
+
+
+
+end
+

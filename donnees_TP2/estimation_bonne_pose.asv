@@ -1,0 +1,30 @@
+function [t,R,P] = estimation_bonne_pose(t_4,R_4,P_4)
+
+nb_points = size(P_4,2);
+min_score=nb_points+1;
+i
+for i=1:4
+    t_tmp = t_4(:,i);
+    R_tmp = R_4(:,:,i);
+    P_tmp = P_4(:,:,i);
+
+    Z1 = P_tmp(3,:);
+
+    P_cam2 = R_tmp' * (P_tmp - repmat(t_tmp,1,nb_points));
+    Z2 = P_cam2(3,:);
+
+    score  = (sum(Z1 <= 0 | Z2 <= 0));
+
+    if min_score>score
+         t = t_tmp;
+         R = R_tmp;
+         P = P_tmp;
+         
+         min_score = score;
+         score
+    end
+
+end
+i
+end
+
