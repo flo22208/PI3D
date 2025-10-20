@@ -18,7 +18,10 @@ while sum(proches)>0
 
     voisins_p = find(M_voisins(:,ind_p_proches));
     voisins_deja_dans_P = voisins_p(proches(voisins_p));
-    z(ind_p_proches) = min(z(voisins_deja_dans_P)+M_delta_z(voisins_deja_dans_P,ind_p_proches));
+    
+    %%% nouveau ++
+	voisins_p_dix = voisins_p(calcules(voisins_p));	% Indices des voisins de p appartenant a C
+    z(ind_p_proches) = min(z(voisins_p_dix) + M_delta_z(voisins_p_dix, ind_p_proches));
     
 
     nouveau = ~(proches(voisins_p)) &  ~(calcules(voisins_p));
@@ -27,7 +30,7 @@ while sum(proches)>0
 
     z(nouveau_proches) = z(ind_p_proches);
 
-    z(voisins_deja_dans_P) = min(z(ind_p_proches),z(voisins_deja_dans_P));
+    z(voisins_deja_dans_P) = min(z(ind_p_proches)+ M_delta_z(voisins_deja_dans_P, ind_p_proches),z(voisins_deja_dans_P));
     iteration
 
     if mod(iteration,100)==0

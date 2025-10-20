@@ -16,5 +16,3 @@ for i=1:nb_paires
 
 end
 
-end
-
